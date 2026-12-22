@@ -43,3 +43,19 @@ vim.api.nvim_create_autocmd("BufDelete", {
     end)
   end,
 })
+
+vim.api.nvim_create_autocmd("BufReadCmd", {
+  group = vim.api.nvim_create_augroup("open_pdf_in_sioyek", { clear = true }),
+  pattern = "*.pdf",
+  desc = "Open PDF files in Sioyek instead of reading binary into a buffer",
+  callback = function(event)
+    local path = vim.fn.fnamemodify(event.match, ":p")
+    vim.system({ "sioyek", path }, { detach = true })
+
+    vim.schedule(function()
+      if vim.api.nvim_buf_is_valid(event.buf) then
+        vim.api.nvim_buf_delete(event.buf, { force = true })
+      end
+    end)
+  end,
+})
