@@ -40,7 +40,6 @@ o.undofile = true
 o.undolevels = 10000
 o.swapfile = false
 o.updatetime = 200
-o.timeoutlen = 300
 o.completeopt = "menu,menuone,noselect"
 
 -- Folds open by default
