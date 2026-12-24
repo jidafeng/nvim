@@ -1,0 +1,66 @@
+local map = vim.keymap.set
+
+-- Oil (file explorer)
+require("oil").setup({})
+map("n", "<leader>e", "<cmd>Oil<cr>", { desc = "Open Oil" })
+
+-- mini.pick + mini.extra (fuzzy finder & vim.ui.select)
+local pick = require("mini.pick")
+local extra = require("mini.extra")
+pick.setup()
+extra.setup()
+vim.ui.select = pick.ui_select
+
+map("n", "<leader>f", function() pick.builtin.files() end, { desc = "Find files" })
+map("n", "<leader>/", function() pick.builtin.grep_live() end, { desc = "Live grep" })
+map("n", "<leader>,", function() pick.builtin.buffers() end, { desc = "Buffers" })
+map("n", "<leader>h", function() pick.builtin.help() end, { desc = "Help tags" })
+map("n", "<leader>d", function() extra.pickers.diagnostic() end, { desc = "Diagnostics" })
+map("n", "<leader>s", function() extra.pickers.lsp({ scope = "document_symbol" }) end, { desc = "Document symbols" })
+map("n", "<leader>r", function() pick.builtin.resume() end, { desc = "Resume last picker" })
+
+-- mini.pairs (auto-close brackets and quotes)
+require("mini.pairs").setup()
+
+-- Gitsigns
+require("gitsigns").setup({
+  signs = {
+    add = { text = "▎" },
+    change = { text = "▎" },
+    delete = { text = "" },
+    topdelete = { text = "" },
+    changedelete = { text = "▎" },
+    untracked = { text = "▎" },
+  },
+  on_attach = function(buf)
+    local gs = require("gitsigns")
+    local bmap = function(mode, lhs, rhs, desc)
+      map(mode, lhs, rhs, { buffer = buf, desc = desc })
+    end
+
+    bmap("n", "]h", function() gs.nav_hunk("next") end, "Next hunk")
+    bmap("n", "[h", function() gs.nav_hunk("prev") end, "Previous hunk")
+    bmap("n", "<leader>ghs", gs.stage_hunk, "Stage hunk")
+    bmap("n", "<leader>ghr", gs.reset_hunk, "Reset hunk")
+    bmap("n", "<leader>ghS", gs.stage_buffer, "Stage buffer")
+    bmap("n", "<leader>ghu", gs.undo_stage_hunk, "Undo stage hunk")
+    bmap("n", "<leader>ghp", gs.preview_hunk_inline, "Preview hunk")
+    bmap("n", "<leader>ghb", function() gs.blame_line({ full = true }) end, "Blame line")
+    bmap("n", "<leader>ghd", gs.diffthis, "Diff this")
+  end,
+})
+
+-- Flash (jump motions)
+local flash = require("flash")
+flash.setup({})
+map({ "n", "x", "o" }, "s", function() flash.jump() end, { desc = "Flash" })
+map({ "n", "x", "o" }, "S", function() flash.treesitter() end, { desc = "Flash Treesitter" })
+map("o", "r", function() flash.remote() end, { desc = "Remote Flash" })
+map({ "o", "x" }, "R", function() flash.treesitter_search() end, { desc = "Treesitter Search" })
+map("c", "<C-s>", function() flash.toggle() end, { desc = "Toggle Flash Search" })
+
+-- Tmux / split navigation
+map("n", "<C-h>", "<cmd>TmuxNavigateLeft<cr>", { desc = "Focus left split or tmux pane" })
+map("n", "<C-j>", "<cmd>TmuxNavigateDown<cr>", { desc = "Focus lower split or tmux pane" })
+map("n", "<C-k>", "<cmd>TmuxNavigateUp<cr>", { desc = "Focus upper split or tmux pane" })
+map("n", "<C-l>", "<cmd>TmuxNavigateRight<cr>", { desc = "Focus right split or tmux pane" })
