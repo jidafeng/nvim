@@ -43,7 +43,6 @@ vim.pack.add({
   gh("stevearc/oil.nvim"),
   gh("nvim-mini/mini.pick"),
   gh("nvim-mini/mini.extra"),
-  gh("nvim-mini/mini.pairs"),
   gh("lewis6991/gitsigns.nvim"),
   gh("folke/flash.nvim"),
   gh("christoomey/vim-tmux-navigator"),

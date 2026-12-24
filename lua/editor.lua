@@ -12,15 +12,12 @@ extra.setup()
 vim.ui.select = pick.ui_select
 
 map("n", "<leader>f", function() pick.builtin.files() end, { desc = "Find files" })
-map("n", "<leader>/", function() pick.builtin.grep_live() end, { desc = "Live grep" })
+map("n", "<leader>/", function() pick.builtin.grep_live({ method = "plain" }) end, { desc = "Live grep" })
 map("n", "<leader>,", function() pick.builtin.buffers() end, { desc = "Buffers" })
 map("n", "<leader>h", function() pick.builtin.help() end, { desc = "Help tags" })
 map("n", "<leader>d", function() extra.pickers.diagnostic() end, { desc = "Diagnostics" })
 map("n", "<leader>s", function() extra.pickers.lsp({ scope = "document_symbol" }) end, { desc = "Document symbols" })
 map("n", "<leader>r", function() pick.builtin.resume() end, { desc = "Resume last picker" })
-
--- mini.pairs (auto-close brackets and quotes)
-require("mini.pairs").setup()
 
 -- Gitsigns
 require("gitsigns").setup({

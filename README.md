@@ -9,7 +9,7 @@ Minimal Neovim 0.13+ configuration using built-in `vim.pack`, native `vim.lsp.co
 - `lua/keymaps.lua` — Core keymaps
 - `lua/autocmds.lua` — Core autocommands (yank highlight, last position, Sioyek PDF opener)
 - `lua/ui.lua` — `kanso-ink`, `mini.icons`, `slimline`, `snacks.scroll`
-- `lua/editor.lua` — `oil`, `mini.pick` + `mini.extra`, `mini.pairs`, `gitsigns`, `flash`, `vim-tmux-navigator`, `render-markdown`, `markdown-preview`
+- `lua/editor.lua` — `oil`, `mini.pick` + `mini.extra`, `gitsigns`, `flash`, `vim-tmux-navigator`, `render-markdown`, `markdown-preview`
 - `lua/lsp.lua` — `nvim-treesitter`, `blink.cmp`, `mason` + `mason-lspconfig` + `nvim-lspconfig`, and `LspAttach` keymaps
 
 ## Managing Plugins

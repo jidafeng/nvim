@@ -37,10 +37,6 @@
       "rev": "5d58117d176c133f4cb5585ec8cb3450881c89a0",
       "src": "https://github.com/nvim-mini/mini.icons"
     },
-    "mini.pairs": {
-      "rev": "e332261859814c307e72458222070f84b6d6f4e8",
-      "src": "https://github.com/nvim-mini/mini.pairs"
-    },
     "mini.pick": {
       "rev": "da1e0a2ffc88e25a69261624668f11b48268146b",
       "src": "https://github.com/nvim-mini/mini.pick"
