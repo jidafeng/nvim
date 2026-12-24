@@ -35,11 +35,22 @@ map("n", "<leader>bd", "<cmd>bdelete<cr>", { desc = "Delete buffer" })
 map("x", "<", "<gv")
 map("x", ">", ">gv")
 
+-- System clipboard yank
+map({ "n", "x" }, "<leader>y", '"+y', { desc = "Yank to system clipboard" })
+map("n", "<leader>Y", '"+Y', { desc = "Yank line to system clipboard" })
+
+-- Delete/change into black-hole register so yanks aren't overwritten
+map({ "n", "x" }, "d", '"_d', { desc = "Delete without yanking" })
+map("n", "D", '"_D', { desc = "Delete to EOL without yanking" })
+map({ "n", "x" }, "c", '"_c', { desc = "Change without yanking" })
+map("n", "C", '"_C', { desc = "Change to EOL without yanking" })
+map({ "n", "x" }, "x", '"_x', { desc = "Delete char without yanking" })
+map("x", "p", "P", { desc = "Paste without overwriting register" })
+
 -- Save & quit
 map("n", "<leader>w", "<cmd>w<cr>", { desc = "Write file" })
 map("n", "<leader>q", "<cmd>q<cr>", { desc = "Quit window" })
 map("n", "<leader>Q", "<cmd>qa<cr>", { desc = "Quit all" })
-map({ "i", "x", "n", "s" }, "<C-s>", "<cmd>w<cr><esc>", { desc = "Save file" })
 
 -- Diagnostics
 local function diagnostic_jump(count, severity)

@@ -1,11 +1,14 @@
 local map = vim.keymap.set
 
--- Treesitter (auto-start highlighting whenever a parser is installed)
+-- Treesitter (auto-start highlighting and folding whenever a parser is installed)
 require("nvim-treesitter").setup()
 vim.api.nvim_create_autocmd("FileType", {
   group = vim.api.nvim_create_augroup("user_treesitter", { clear = true }),
   callback = function(event)
-    pcall(vim.treesitter.start, event.buf)
+    if pcall(vim.treesitter.start, event.buf) then
+      vim.wo[0][0].foldmethod = "expr"
+      vim.wo[0][0].foldexpr = "v:lua.vim.treesitter.foldexpr()"
+    end
   end,
 })
 

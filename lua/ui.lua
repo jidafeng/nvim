@@ -1,26 +1,39 @@
 -- Colorscheme
+require("kanso").setup({
+  transparent = true,
+})
 vim.cmd.colorscheme("kanso-ink")
 
--- Icons (also mocks nvim-web-devicons for lualine/oil)
-local icons = require("mini.icons")
-icons.setup()
-icons.mock_nvim_web_devicons()
+-- Icons
+require("mini.icons").setup()
 
 -- Statusline
-require("lualine").setup({
-  options = {
-    theme = "auto",
-    globalstatus = true,
-    component_separators = { left = "│", right = "│" },
-    section_separators = { left = "", right = "" },
+local function markdown_preview_status()
+  if vim.g.mkdp_clients_active == 1 then
+    return " ● Preview "
+  end
+  if vim.fn.exists("*mkdp#rpc#get_server_status") == 1 and vim.fn["mkdp#rpc#get_server_status"]() == 1 then
+    return " ○ Preview "
+  end
+  return ""
+end
+
+require("slimline").setup({
+  style = "fg",
+  spaces = {
+    components = "",
+    left = "",
+    right = "",
   },
-  sections = {
-    lualine_a = { "mode" },
-    lualine_b = { "branch", "diff", "diagnostics" },
-    lualine_c = { { "filename", path = 1 } },
-    lualine_x = { "filetype" },
-    lualine_y = { "progress" },
-    lualine_z = { "location" },
+  components = {
+    left = { "mode", "path", "git" },
+    center = {},
+    right = { markdown_preview_status, "diagnostics", "filetype_lsp", "progress" },
+  },
+  configs = {
+    git = { trunc_width = 0 },
+    diagnostics = { trunc_width = 0 },
+    filetype_lsp = { trunc_width = 0 },
   },
 })
 

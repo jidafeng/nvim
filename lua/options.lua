@@ -34,7 +34,6 @@ o.winborder = "rounded"
 
 -- Editing & persistence
 o.mouse = "a"
-o.clipboard = "unnamedplus"
 o.confirm = true
 o.undofile = true
 o.undolevels = 10000

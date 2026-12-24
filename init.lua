@@ -1,5 +1,4 @@
 vim.g.mapleader = " "
-vim.g.maplocalleader = "\\"
 
 -- Disable netrw (oil.nvim handles directories)
 vim.g.loaded_netrw = 1
@@ -14,15 +13,18 @@ require("options")
 require("keymaps")
 require("autocmds")
 
--- Update treesitter parsers automatically when nvim-treesitter installs or updates
+-- Run build/update hooks when vim.pack installs or updates plugins
 vim.api.nvim_create_autocmd("PackChanged", {
   group = vim.api.nvim_create_augroup("user_pack_hooks", { clear = true }),
   callback = function(ev)
-    if ev.data.spec.name == "nvim-treesitter" and (ev.data.kind == "install" or ev.data.kind == "update") then
+    local name, kind = ev.data.spec.name, ev.data.kind
+    if name == "nvim-treesitter" and (kind == "install" or kind == "update") then
       if not ev.data.active then
         vim.cmd.packadd("nvim-treesitter")
       end
       vim.cmd("TSUpdate")
+    elseif name == "markdown-preview.nvim" and (kind == "install" or kind == "update") then
+      vim.system({ "npm", "install" }, { cwd = ev.data.path .. "/app" }):wait()
     end
   end,
 })
@@ -35,7 +37,7 @@ end
 vim.pack.add({
   gh("webhooked/kanso.nvim"),
   gh("nvim-mini/mini.icons"),
-  gh("nvim-lualine/lualine.nvim"),
+  gh("sschleemilch/slimline.nvim"),
   gh("folke/snacks.nvim"),
 
   gh("stevearc/oil.nvim"),
@@ -45,6 +47,8 @@ vim.pack.add({
   gh("lewis6991/gitsigns.nvim"),
   gh("folke/flash.nvim"),
   gh("christoomey/vim-tmux-navigator"),
+  gh("MeanderingProgrammer/render-markdown.nvim"),
+  gh("iamcco/markdown-preview.nvim"),
 
   gh("nvim-treesitter/nvim-treesitter"),
   { src = gh("saghen/blink.cmp"), version = vim.version.range("1.*") },

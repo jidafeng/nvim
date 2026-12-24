@@ -64,3 +64,6 @@ map("n", "<C-h>", "<cmd>TmuxNavigateLeft<cr>", { desc = "Focus left split or tmu
 map("n", "<C-j>", "<cmd>TmuxNavigateDown<cr>", { desc = "Focus lower split or tmux pane" })
 map("n", "<C-k>", "<cmd>TmuxNavigateUp<cr>", { desc = "Focus upper split or tmux pane" })
 map("n", "<C-l>", "<cmd>TmuxNavigateRight<cr>", { desc = "Focus right split or tmux pane" })
+
+-- Markdown in-buffer rendering (use :MarkdownPreview / :MarkdownPreviewStop for browser)
+require("render-markdown").setup({})

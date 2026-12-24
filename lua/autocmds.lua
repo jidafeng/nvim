@@ -60,6 +60,19 @@ vim.api.nvim_create_autocmd("BufWritePre", {
   end,
 })
 
+-- Wrap lines at word boundaries in Markdown (and restore nowrap for other files in the same window)
+vim.api.nvim_create_autocmd({ "FileType", "BufWinEnter" }, {
+  group = augroup("markdown_wrap"),
+  callback = function(event)
+    if vim.bo[event.buf].buftype ~= "" then
+      return
+    end
+    local is_md = vim.bo[event.buf].filetype == "markdown"
+    vim.wo.wrap = is_md
+    vim.wo.linebreak = is_md
+  end,
+})
+
 -- Open PDF files in Sioyek instead of reading binary into a buffer
 vim.api.nvim_create_autocmd("BufReadCmd", {
   group = augroup("open_pdf_in_sioyek"),
