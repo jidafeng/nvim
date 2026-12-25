@@ -49,6 +49,8 @@ require("gitsigns").setup({
 
 -- Neogit (Magit-style Git UI)
 require("neogit").setup({
+  disable_line_numbers = false,
+  disable_relative_line_numbers = false,
   integrations = { mini_pick = true },
 })
 map("n", "<leader>gg", "<cmd>Neogit<cr>", { desc = "Neogit" })
