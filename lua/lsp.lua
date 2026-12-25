@@ -15,7 +15,11 @@ vim.api.nvim_create_autocmd("FileType", {
 -- Completion (blink.cmp)
 local blink = require("blink.cmp")
 blink.setup({
-  keymap = { preset = "default" },
+  keymap = {
+    preset = "default",
+    ["<C-space>"] = false,
+    ["<M-space>"] = { "show", "show_documentation", "hide_documentation" },
+  },
   sources = { default = { "lsp", "path" } },
   completion = {
     ghost_text = { enabled = false },

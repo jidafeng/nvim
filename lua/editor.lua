@@ -47,6 +47,12 @@ require("gitsigns").setup({
   end,
 })
 
+-- Neogit (Magit-style Git UI)
+require("neogit").setup({
+  integrations = { mini_pick = true },
+})
+map("n", "<leader>gg", "<cmd>Neogit<cr>", { desc = "Neogit" })
+
 -- Flash (jump motions)
 local flash = require("flash")
 flash.setup({})
