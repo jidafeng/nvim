@@ -1,8 +1,16 @@
 -- Colorscheme
-require("kanso").setup({
-  transparent = true,
-})
-vim.cmd.colorscheme("kanso-ink")
+vim.opt.background = "dark"
+vim.cmd.colorscheme("oxocarbon")
+
+for _, group in ipairs({
+  "Normal", "NormalNC", "EndOfBuffer",
+  "SignColumn", "FoldColumn", "LineNr", "CursorLineNr", "WinSeparator",
+  "StatusLine", "StatusLineNC",
+}) do
+  local hl = vim.api.nvim_get_hl(0, { name = group, link = false })
+  hl.bg, hl.ctermbg = nil, nil
+  vim.api.nvim_set_hl(0, group, hl)
+end
 
 -- Icons
 require("mini.icons").setup()

@@ -35,7 +35,7 @@ local gh = function(repo)
 end
 
 vim.pack.add({
-  gh("webhooked/kanso.nvim"),
+  gh("nyoom-engineering/oxocarbon.nvim"),
   gh("nvim-mini/mini.icons"),
   gh("sschleemilch/slimline.nvim"),
   gh("folke/snacks.nvim"),

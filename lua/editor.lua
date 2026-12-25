@@ -1,7 +1,11 @@
 local map = vim.keymap.set
 
 -- Oil (file explorer)
-require("oil").setup({})
+require("oil").setup({
+  keymaps = {
+    ["q"] = { "actions.close", mode = "n" },
+  },
+})
 map("n", "<leader>e", "<cmd>Oil<cr>", { desc = "Open Oil" })
 
 -- mini.pick + mini.extra (fuzzy finder & vim.ui.select)
@@ -14,7 +18,7 @@ vim.ui.select = pick.ui_select
 map("n", "<leader>f", function() pick.builtin.files() end, { desc = "Find files" })
 map("n", "<leader>/", function() pick.builtin.grep_live({ method = "plain" }) end, { desc = "Live grep" })
 map("n", "<leader>,", function() pick.builtin.buffers() end, { desc = "Buffers" })
-map("n", "<leader>h", function() pick.builtin.help() end, { desc = "Help tags" })
+map("n", "<leader>?", function() pick.builtin.help() end, { desc = "Help tags" })
 map("n", "<leader>d", function() extra.pickers.diagnostic() end, { desc = "Diagnostics" })
 map("n", "<leader>s", function() extra.pickers.lsp({ scope = "document_symbol" }) end, { desc = "Document symbols" })
 map("n", "<leader>r", function() pick.builtin.resume() end, { desc = "Resume last picker" })
@@ -37,23 +41,24 @@ require("gitsigns").setup({
 
     bmap("n", "]h", function() gs.nav_hunk("next") end, "Next hunk")
     bmap("n", "[h", function() gs.nav_hunk("prev") end, "Previous hunk")
-    bmap("n", "<leader>ghs", gs.stage_hunk, "Stage hunk")
-    bmap("n", "<leader>ghr", gs.reset_hunk, "Reset hunk")
-    bmap("n", "<leader>ghS", gs.stage_buffer, "Stage buffer")
-    bmap("n", "<leader>ghu", gs.undo_stage_hunk, "Undo stage hunk")
-    bmap("n", "<leader>ghp", gs.preview_hunk_inline, "Preview hunk")
-    bmap("n", "<leader>ghb", function() gs.blame_line({ full = true }) end, "Blame line")
-    bmap("n", "<leader>ghd", gs.diffthis, "Diff this")
+    bmap("n", "<leader>hs", gs.stage_hunk, "Stage hunk")
+    bmap("n", "<leader>hr", gs.reset_hunk, "Reset hunk")
+    bmap("n", "<leader>hS", gs.stage_buffer, "Stage buffer")
+    bmap("n", "<leader>hu", gs.undo_stage_hunk, "Undo stage hunk")
+    bmap("n", "<leader>hp", gs.preview_hunk_inline, "Preview hunk")
+    bmap("n", "<leader>hb", function() gs.blame_line({ full = true }) end, "Blame line")
+    bmap("n", "<leader>hd", gs.diffthis, "Diff this")
   end,
 })
 
 -- Neogit (Magit-style Git UI)
 require("neogit").setup({
-  disable_line_numbers = false,
-  disable_relative_line_numbers = false,
+  graph_style = "unicode",
+  disable_line_numbers = true,
+  disable_relative_line_numbers = true,
   integrations = { mini_pick = true },
 })
-map("n", "<leader>gg", "<cmd>Neogit<cr>", { desc = "Neogit" })
+map("n", "<leader>g", "<cmd>Neogit<cr>", { desc = "Neogit" })
 
 -- Flash (jump motions)
 local flash = require("flash")
