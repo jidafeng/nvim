@@ -1,7 +1,12 @@
 local map = vim.keymap.set
 
--- Clear search highlight on <Esc>
-map("n", "<Esc>", "<cmd>nohlsearch<cr><Esc>", { desc = "Clear hlsearch" })
+-- Clear search highlight and multicursors on <Esc>
+local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+map("n", "<Esc>", function()
+  vim.cmd("nohlsearch")
+  vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+  return "<Esc>"
+end, { expr = true, desc = "Clear hlsearch and multicursors" })
 
 -- Move through wrapped lines naturally
 map({ "n", "x" }, "j", "v:count == 0 ? 'gj' : 'j'", { expr = true, silent = true, desc = "Down" })

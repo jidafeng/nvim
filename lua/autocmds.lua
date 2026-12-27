@@ -80,7 +80,7 @@ vim.api.nvim_create_autocmd("BufReadCmd", {
   desc = "Open PDF files in Sioyek",
   callback = function(event)
     local path = vim.fn.fnamemodify(event.match, ":p")
-    vim.system({ "sioyek", path }, { detach = true })
+    vim.system({ "open", "-a", "sioyek", path }, { detach = true })
 
     vim.schedule(function()
       if vim.api.nvim_buf_is_valid(event.buf) then

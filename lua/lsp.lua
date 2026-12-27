@@ -45,6 +45,12 @@ vim.lsp.config("lua_ls", {
   },
 })
 
+vim.lsp.config("tinymist", {
+  settings = {
+    exportPdf = "onType",
+  },
+})
+
 -- Mason installs LSP binaries; mason-lspconfig auto-enables every installed server
 require("mason").setup()
 require("mason-lspconfig").setup({ automatic_enable = true })
@@ -79,6 +85,17 @@ vim.api.nvim_create_autocmd("LspAttach", {
       bmap("n", "<leader>uh", function()
         vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = buf }), { bufnr = buf })
       end, "Toggle inlay hints")
+    end
+
+    if client and client.name == "tinymist" then
+      bmap("n", "<leader>cp", function()
+        local pdf = vim.fn.expand("%:p:r") .. ".pdf"
+        if vim.fn.filereadable(pdf) == 1 then
+          vim.system({ "open", "-a", "sioyek", pdf }, { detach = true })
+        else
+          vim.notify("PDF not found yet — wait for tinymist export or save", vim.log.levels.WARN)
+        end
+      end, "Open PDF in Sioyek")
     end
   end,
 })

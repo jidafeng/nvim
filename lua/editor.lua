@@ -75,5 +75,12 @@ map("n", "<C-j>", "<cmd>TmuxNavigateDown<cr>", { desc = "Focus lower split or tm
 map("n", "<C-k>", "<cmd>TmuxNavigateUp<cr>", { desc = "Focus upper split or tmux pane" })
 map("n", "<C-l>", "<cmd>TmuxNavigateRight<cr>", { desc = "Focus right split or tmux pane" })
 
--- Markdown in-buffer rendering (use :MarkdownPreview / :MarkdownPreviewStop for browser)
+-- Markdown in-buffer rendering & browser preview toggle
 require("render-markdown").setup({})
+vim.api.nvim_create_autocmd("FileType", {
+  group = vim.api.nvim_create_augroup("user_markdown_preview", { clear = true }),
+  pattern = "markdown",
+  callback = function(event)
+    map("n", "<leader>cp", "<cmd>MarkdownPreviewToggle<cr>", { buffer = event.buf, desc = "Toggle Markdown preview" })
+  end,
+})
