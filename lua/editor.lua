@@ -60,6 +60,18 @@ require("neogit").setup({
 })
 map("n", "<leader>g", "<cmd>Neogit<cr>", { desc = "Neogit" })
 
+-- Codediff (live diff viewer & Neogit diff integration)
+require("codediff").setup({
+  diff = {
+    cycle_hunks_across_files = true,
+  },
+  explorer = {
+    open_on_empty = true,
+    auto_open_on_cursor = true,
+    line_stats = { enabled = true },
+  },
+})
+
 -- Flash (jump motions)
 local flash = require("flash")
 flash.setup({})
