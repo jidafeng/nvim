@@ -12,13 +12,62 @@ end, { expr = true, desc = "Clear hlsearch and multicursors" })
 map({ "n", "x" }, "j", "v:count == 0 ? 'gj' : 'j'", { expr = true, silent = true, desc = "Down" })
 map({ "n", "x" }, "k", "v:count == 0 ? 'gk' : 'k'", { expr = true, silent = true, desc = "Up" })
 
--- Window splits & resizing (<C-h/j/k/l> handled by vim-tmux-navigator)
+-- Window splits & repeatable border-directional resizing (matches tmux: 5-cell steps, 500ms repeat timeout)
 map("n", "<leader>-", "<C-w>s", { desc = "Split window below" })
 map("n", "<leader>|", "<C-w>v", { desc = "Split window right" })
-map("n", "<C-Up>", "<cmd>resize +2<cr>", { desc = "Increase window height" })
-map("n", "<C-Down>", "<cmd>resize -2<cr>", { desc = "Decrease window height" })
-map("n", "<C-Left>", "<cmd>vertical resize -2<cr>", { desc = "Decrease window width" })
-map("n", "<C-Right>", "<cmd>vertical resize +2<cr>", { desc = "Increase window width" })
+
+local resize_timer = vim.uv.new_timer()
+local resize_saved = nil
+local resize_dirs = { "h", "j", "k", "l" }
+
+local function stop_resize()
+  resize_timer:stop()
+  if not resize_saved then
+    return
+  end
+  for _, key in ipairs(resize_dirs) do
+    local prev = resize_saved[key]
+    if prev and not vim.tbl_isempty(prev) then
+      vim.fn.mapset("n", false, prev)
+    else
+      pcall(vim.keymap.del, "n", key)
+    end
+  end
+  resize_saved = nil
+end
+
+local function resize_border(dir)
+  if dir == "h" or dir == "l" then
+    local has_right = vim.fn.winnr("l") ~= vim.fn.winnr()
+    local delta = (dir == "l") == has_right and "+5" or "-5"
+    vim.cmd("vertical resize " .. delta)
+  else
+    local has_below = vim.fn.winnr("j") ~= vim.fn.winnr()
+    local delta = (dir == "j") == has_below and "+5" or "-5"
+    vim.cmd("resize " .. delta)
+  end
+end
+
+local function start_resize(dir)
+  return function()
+    resize_border(dir)
+    if not resize_saved then
+      resize_saved = {}
+      for _, key in ipairs(resize_dirs) do
+        resize_saved[key] = vim.fn.maparg(key, "n", false, true)
+        map("n", key, function()
+          resize_border(key)
+          resize_timer:start(500, 0, vim.schedule_wrap(stop_resize))
+        end, { nowait = true, desc = "Resize split " .. key })
+      end
+    end
+    resize_timer:start(500, 0, vim.schedule_wrap(stop_resize))
+  end
+end
+
+for _, dir in ipairs(resize_dirs) do
+  map("n", "<C-w>" .. dir, start_resize(dir), { desc = "Resize split " .. dir })
+end
 
 -- Move lines
 map("n", "<A-j>", "<cmd>execute 'move .+' . v:count1<cr>==", { desc = "Move line down" })
