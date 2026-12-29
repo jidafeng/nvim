@@ -56,7 +56,7 @@ require("neogit").setup({
   graph_style = "unicode",
   disable_line_numbers = true,
   disable_relative_line_numbers = true,
-  integrations = { mini_pick = true },
+  integrations = { mini_pick = true, codediff = true },
 })
 map("n", "<leader>g", "<cmd>Neogit<cr>", { desc = "Neogit" })
 

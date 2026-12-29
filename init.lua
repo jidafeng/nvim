@@ -46,6 +46,7 @@ vim.pack.add({
   gh("lewis6991/gitsigns.nvim"),
   gh("nvim-lua/plenary.nvim"),
   gh("NeogitOrg/neogit"),
+  gh("esmuellert/codediff.nvim"),
   gh("folke/flash.nvim"),
   gh("christoomey/vim-tmux-navigator"),
   gh("MeanderingProgrammer/render-markdown.nvim"),
